@@ -9,6 +9,7 @@ body {
     background: #0a0a0a;
     color: #fff;
     line-height: 1.8;
+    overflow-x: hidden; /* 横スクロールの発生を防ぐ */
 }
 
 .hero {
@@ -31,11 +32,11 @@ body {
     letter-spacing: 0.2rem;
     font-weight: bold;
     margin-bottom: 1rem;
-    font-size: 0.9rem;
+    font-size: 0.8rem;
 }
 
 h1 {
-    font-size: clamp(2.5rem, 8vw, 4.5rem);
+    font-size: clamp(2rem, 10vw, 4.5rem);
     background: linear-gradient(90deg, #fff, #888);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
@@ -43,7 +44,7 @@ h1 {
 }
 
 .description {
-    font-size: 1.1rem;
+    font-size: 1rem;
     color: #ccc;
     margin-bottom: 2.5rem;
 }
@@ -52,18 +53,19 @@ h1 {
     display: flex;
     gap: 15px;
     justify-content: center;
+    flex-wrap: wrap; /* スマホでボタンが並ばない時用 */
 }
 
 .btn {
-    padding: 14px 30px;
+    padding: 12px 25px;
     text-decoration: none;
     border-radius: 50px;
     font-weight: bold;
     transition: 0.3s;
+    font-size: 0.9rem;
 }
 
 .btn.primary { background: #fff; color: #000; }
-.btn.primary:hover { background: #00d4ff; color: #fff; box-shadow: 0 0 20px rgba(0, 212, 255, 0.5); }
 .btn.secondary { border: 1px solid #fff; color: #fff; }
 
 .gradient-bg {
@@ -82,36 +84,56 @@ h1 {
     100% { background-position: 0% 50%; }
 }
 
-.section { padding: 80px 20px; border-bottom: 1px solid #1a1a1a; }
-.container { max-width: 900px; margin: 0 auto; }
-.section-title { font-size: 2rem; margin-bottom: 50px; text-align: center; color: #00d4ff; }
+.section { padding: 60px 20px; border-bottom: 1px solid #1a1a1a; }
+.container { max-width: 900px; margin: 0 auto; width: 100%; }
+.section-title { font-size: 1.8rem; margin-bottom: 40px; text-align: center; color: #00d4ff; }
 
-.profile-layout { display: flex; gap: 40px; flex-wrap: wrap; text-align: left; }
-.profile-name-area { flex: 1; min-width: 250px; }
-.name-jp { font-size: 2.5rem; margin-bottom: 5px; }
-.name-en { font-size: 1.2rem; color: #00d4ff; margin-bottom: 15px; }
-.title { font-size: 1rem; color: #888; border-left: 3px solid #00d4ff; padding-left: 15px; }
+.profile-layout { display: flex; gap: 30px; flex-wrap: wrap; text-align: left; }
+.profile-name-area { flex: 1; min-width: 100%; } /* スマホ優先 */
+.name-jp { font-size: 2rem; margin-bottom: 5px; }
+.name-en { font-size: 1rem; color: #00d4ff; margin-bottom: 15px; }
+.title { font-size: 0.9rem; color: #888; border-left: 3px solid #00d4ff; padding-left: 15px; }
 
-.about-text { flex: 2; min-width: 300px; }
-.about-text p { margin-bottom: 15px; color: #ccc; }
-.skill-tags { margin-top: 25px; display: flex; gap: 10px; flex-wrap: wrap; }
-.skill-tags span { background: rgba(0, 212, 255, 0.1); border: 1px solid #00d4ff; color: #00d4ff; padding: 5px 15px; border-radius: 5px; font-size: 0.8rem; }
+.about-text { flex: 2; width: 100%; }
+.about-text p { margin-bottom: 15px; color: #ccc; font-size: 0.95rem; }
+.skill-tags { margin-top: 20px; display: flex; gap: 8px; flex-wrap: wrap; }
+.skill-tags span { background: rgba(0, 212, 255, 0.1); border: 1px solid #00d4ff; color: #00d4ff; padding: 4px 12px; border-radius: 5px; font-size: 0.75rem; }
 
-.work-card { background: #111; border-radius: 15px; overflow: hidden; border: 1px solid #222; }
-.work-image { height: 200px; background: linear-gradient(135deg, #4b2c20, #1a0f0a); }
-.work-info { padding: 30px; }
-.tag { color: #00d4ff; font-size: 0.8rem; font-weight: bold; margin-bottom: 10px; }
+.work-card { background: #111; border-radius: 15px; overflow: hidden; border: 1px solid #222; margin-bottom: 20px; }
+.work-image { height: 180px; background: linear-gradient(135deg, #4b2c20, #1a0f0a); }
+.work-info { padding: 20px; }
+.tag { color: #00d4ff; font-size: 0.7rem; font-weight: bold; margin-bottom: 10px; }
+.work-description { font-size: 0.9rem; color: #ccc; }
 
-/* 📧 ここでハミ出し対策！ */
-.contact-box { background: #111; padding: 40px 20px; border-radius: 20px; text-align: center; border: 1px solid #00d4ff; }
+/* 📧 コンタクト - 機種別ハミ出し完全対策 */
+.contact-box { 
+    background: #111; 
+    padding: 30px 10px; 
+    border-radius: 20px; 
+    text-align: center; 
+    border: 1px solid #00d4ff;
+    width: 100%;
+    overflow: hidden; /* 箱からはみ出すものを隠す */
+}
+
 .email-link { 
-    font-size: clamp(1.1rem, 5vw, 1.8rem); /* 画面サイズに合わせて文字を小さくする */
+    /* 1.1remを最低ラインにしつつ、画面幅の5%の大きさで可変させる */
+    font-size: max(1rem, 4.5vw); 
     color: #00d4ff; 
     text-decoration: none; 
     font-weight: bold; 
     display: block; 
-    margin: 25px 0;
-    overflow-wrap: break-word; /* 長い英単語を途中で改行させる魔法 */
-    word-break: break-all;
+    margin: 20px 0;
+    word-break: break-all; /* 単語の途中でも改行させる */
+    padding: 0 10px;
 }
-.sub-text { font-size: 0.8rem; color: #666; }
+
+.sub-text { font-size: 0.75rem; color: #666; }
+
+/* PC用の表示調整 */
+@media screen and (min-width: 768px) {
+    .section { padding: 100px 20px; }
+    .profile-name-area { min-width: 250px; flex: 1; }
+    .name-jp { font-size: 2.5rem; }
+    .email-link { font-size: 1.8rem; }
+}
