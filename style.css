@@ -1,4 +1,3 @@
-/* リセット・基本設定 */
 * {
     margin: 0;
     padding: 0;
@@ -12,7 +11,6 @@ body {
     line-height: 1.8;
 }
 
-/* ヒーロー（背景が動く部分） */
 .hero {
     height: 100vh;
     display: flex;
@@ -50,7 +48,6 @@ h1 {
     margin-bottom: 2.5rem;
 }
 
-/* ボタン */
 .cta-buttons {
     display: flex;
     gap: 15px;
@@ -69,7 +66,6 @@ h1 {
 .btn.primary:hover { background: #00d4ff; color: #fff; box-shadow: 0 0 20px rgba(0, 212, 255, 0.5); }
 .btn.secondary { border: 1px solid #fff; color: #fff; }
 
-/* 動く背景グラデーション */
 .gradient-bg {
     position: absolute;
     top: 0; left: 0; width: 100%; height: 100%;
@@ -86,13 +82,11 @@ h1 {
     100% { background-position: 0% 50%; }
 }
 
-/* 各セクション共通 */
-.section { padding: 100px 20px; border-bottom: 1px solid #1a1a1a; }
+.section { padding: 80px 20px; border-bottom: 1px solid #1a1a1a; }
 .container { max-width: 900px; margin: 0 auto; }
 .section-title { font-size: 2rem; margin-bottom: 50px; text-align: center; color: #00d4ff; }
 
-/* プロフィール */
-.profile-layout { display: flex; gap: 50px; flex-wrap: wrap; text-align: left; }
+.profile-layout { display: flex; gap: 40px; flex-wrap: wrap; text-align: left; }
 .profile-name-area { flex: 1; min-width: 250px; }
 .name-jp { font-size: 2.5rem; margin-bottom: 5px; }
 .name-en { font-size: 1.2rem; color: #00d4ff; margin-bottom: 15px; }
@@ -103,13 +97,21 @@ h1 {
 .skill-tags { margin-top: 25px; display: flex; gap: 10px; flex-wrap: wrap; }
 .skill-tags span { background: rgba(0, 212, 255, 0.1); border: 1px solid #00d4ff; color: #00d4ff; padding: 5px 15px; border-radius: 5px; font-size: 0.8rem; }
 
-/* 実績カード */
 .work-card { background: #111; border-radius: 15px; overflow: hidden; border: 1px solid #222; }
 .work-image { height: 200px; background: linear-gradient(135deg, #4b2c20, #1a0f0a); }
 .work-info { padding: 30px; }
 .tag { color: #00d4ff; font-size: 0.8rem; font-weight: bold; margin-bottom: 10px; }
 
-/* コンタクト */
-.contact-box { background: #111; padding: 50px; border-radius: 20px; text-align: center; border: 1px solid #00d4ff; }
-.email-link { font-size: 1.8rem; color: #00d4ff; text-decoration: none; font-weight: bold; display: block; margin: 25px 0; }
+/* 📧 ここでハミ出し対策！ */
+.contact-box { background: #111; padding: 40px 20px; border-radius: 20px; text-align: center; border: 1px solid #00d4ff; }
+.email-link { 
+    font-size: clamp(1.1rem, 5vw, 1.8rem); /* 画面サイズに合わせて文字を小さくする */
+    color: #00d4ff; 
+    text-decoration: none; 
+    font-weight: bold; 
+    display: block; 
+    margin: 25px 0;
+    overflow-wrap: break-word; /* 長い英単語を途中で改行させる魔法 */
+    word-break: break-all;
+}
 .sub-text { font-size: 0.8rem; color: #666; }
